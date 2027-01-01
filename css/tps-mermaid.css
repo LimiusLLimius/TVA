@@ -1,0 +1,100 @@
+/*
+ * TPS UI: Mermaid skin. Optional; load it after tps.css. MIT licensed.
+ *
+ * Mermaid 13 writes every colour as var(--mermaid-*, fallback), so this file
+ * feeds it the kit's tokens. Theme, glow and scanline switches then recolour
+ * drawn diagrams without a redraw. js/tps-mermaid.js sets the font and renders.
+ *
+ * Link and node styles match <tps-timeline>:
+ *   A ==> B        main line (thick, cream)
+ *   A --> B        live branch
+ *   A -.-> B       pruned branch (dashed, dim)
+ *   class X pruned dashed node border
+ *   class X nexus  node filled with the alert colour
+ */
+
+.tps {
+  --mermaid-fontFamily: var(--tps-font-terminal);
+  --mermaid-fontSize: 16px;
+  --mermaid-strokeWidth: 1.5px;
+  --mermaid-background: var(--tps-screen);
+  --mermaid-primaryColor: var(--tps-screen-2);
+  --mermaid-mainBkg: var(--tps-screen-2);
+  --mermaid-secondaryColor: var(--tps-screen);
+  --mermaid-tertiaryColor: var(--tps-screen);
+  --mermaid-primaryBorderColor: var(--tps-phosphor);
+  --mermaid-nodeBorder: var(--tps-phosphor);
+  --mermaid-primaryTextColor: var(--tps-phosphor);
+  --mermaid-nodeTextColor: var(--tps-phosphor);
+  --mermaid-textColor: var(--tps-phosphor);
+  --mermaid-titleColor: var(--tps-phosphor-hi);
+  --mermaid-lineColor: var(--tps-phosphor);
+  --mermaid-arrowheadColor: var(--tps-phosphor);
+  --mermaid-edgeLabelBackground: var(--tps-screen);
+  --mermaid-clusterBkg: var(--tps-phosphor-faint);
+  --mermaid-clusterBorder: var(--tps-phosphor-dim);
+  /* Notes are paper slips stuck to the screen. */
+  --mermaid-noteBkgColor: var(--tps-manila);
+  --mermaid-noteTextColor: var(--tps-ink);
+  --mermaid-noteBorderColor: var(--tps-bezel-dark);
+}
+
+/* Before Mermaid runs, or without JavaScript, the source stays readable. */
+.tps pre.mermaid {
+  margin: 0;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--tps-phosphor);
+}
+
+.tps svg.mermaid {
+  display: block;
+  margin-inline: auto;
+  text-shadow: none;
+}
+
+.tps svg.mermaid .edge > path:not(.marker) {
+  stroke: var(--tps-timeline-branch, var(--tps-phosphor));
+  stroke-linecap: round;
+  filter: var(--tps-timeline-glow, none);
+}
+
+.tps svg.mermaid .edge-thickness-thick > path:not(.marker) {
+  stroke: var(--tps-timeline-main, var(--tps-on-desk));
+  stroke-width: 4;
+}
+
+.tps svg.mermaid .edge-thickness-thick > .marker {
+  fill: var(--tps-timeline-main, var(--tps-on-desk));
+}
+
+.tps svg.mermaid .edge-pattern-dotted > path:not(.marker) {
+  stroke: var(--tps-timeline-pruned, var(--tps-phosphor-dim));
+  stroke-dasharray: 2 5;
+  filter: none;
+}
+
+.tps svg.mermaid .edge-pattern-dotted > .marker {
+  fill: var(--tps-timeline-pruned, var(--tps-phosphor-dim));
+}
+
+.tps svg.mermaid .node.pruned > :is(rect, polygon, circle, ellipse, path) {
+  stroke: var(--tps-timeline-pruned, var(--tps-phosphor-dim));
+  stroke-dasharray: 4 4;
+}
+
+.tps svg.mermaid .node.pruned text {
+  fill: var(--tps-phosphor-dim);
+}
+
+.tps svg.mermaid .node.nexus > :is(rect, polygon, circle, ellipse, path) {
+  fill: var(--tps-alert);
+  stroke: var(--tps-alert);
+}
+
+.tps svg.mermaid .node.nexus text {
+  fill: var(--tps-screen);
+}

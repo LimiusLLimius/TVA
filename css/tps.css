@@ -1,0 +1,1413 @@
+/*
+ * TPS UI — Temporal Paperwork Service, version 0.1.0
+ * A CSS theme kit for 1970s time-bureaucracy interfaces. MIT licensed.
+ * Changes between versions: CHANGELOG.md.
+ *
+ * Put class="tps" on a wrapper. Attributes on that wrapper choose the look:
+ *   data-theme="terminal" | "mono"   palette (terminal is the default)
+ *   data-glow="on"                    phosphor halation (off by default)
+ *   data-crt="off"                    no scanlines on screens
+ *
+ * Topaz is a pixel font drawn on a 16px grid. Keep it at 16, 32, 48 or 64px,
+ * or it blurs.
+ */
+
+@font-face {
+  font-family: "Topaz Unicode KS13";
+  src: url("../fonts/topaz/topaz-unicode-ks13-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Topaz Unicode KS13";
+  src: url("../fonts/topaz/topaz-unicode-ks13-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/plex/IBMPlexSerif-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/plex/IBMPlexSerif-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/plex/IBMPlexSerif-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/plex/IBMPlexSerif-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ tokens */
+
+.tps {
+  /* Screens: CRT glass and phosphor. */
+  --tps-screen: #0a0500;
+  --tps-screen-2: #1a0e00;
+  --tps-phosphor: #ff9d00;
+  --tps-phosphor-hi: #ffcc00;
+  --tps-phosphor-dim: rgb(255 157 0 / 0.7);
+  --tps-phosphor-faint: rgb(255 157 0 / 0.16);
+  --tps-alert: #ff3000;
+
+  /* Hardware: the beige plastic around every screen. */
+  --tps-bezel: #c9b58e;
+  --tps-bezel-light: #ddcca8;
+  --tps-bezel-dark: #8f7a55;
+  --tps-bezel-ink: #4f3f25;
+
+  /* The office: walnut desks and orange walls. */
+  --tps-desk: #2b1a0e;
+  --tps-desk-2: #3a2414;
+  --tps-wall: #b8661f;
+  --tps-on-desk: #ecdcbc;
+  --tps-on-desk-muted: #b9a582;
+
+  /* Paper: manila folders, form stock, typewriter ink, rubber stamps. */
+  --tps-manila: #e4cb8f;
+  --tps-paper: #f1e5c8;
+  --tps-paper-rule: rgb(42 28 16 / 0.28);
+  --tps-ink: #2a1c10;
+  --tps-ink-muted: rgb(42 28 16 / 0.78);
+  --tps-stamp-red: #b3261e;
+  --tps-stamp-green: #2f5d3a;
+  --tps-stamp-black: #2a1c10;
+
+  /* Effects. Glow is off unless the wrapper has data-glow="on". */
+  --tps-glow: none;
+  --tps-alert-glow: none;
+  --tps-timeline-glow: none;
+  --tps-scanlines: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.32) 2px 3px
+  );
+  --tps-focus: var(--tps-phosphor-hi);
+
+  /* Surface context. Each surface (desk, screen, paper) resets these, so
+     links, prose and page parts read correctly wherever they sit. */
+  --tps-surface: var(--tps-desk);
+  --tps-link: var(--tps-phosphor-hi);
+  --tps-link-visited: var(--tps-phosphor);
+  --tps-prose-rule: var(--tps-on-desk-muted);
+  --tps-prose-muted: var(--tps-on-desk-muted);
+  --tps-prose-chip: rgb(0 0 0 / 0.3);
+
+  /* Type. */
+  --tps-font-terminal: "Topaz Unicode KS13", "Courier New", monospace;
+  --tps-font-paper: "IBM Plex Serif", Georgia, serif;
+
+  /* Motion. Every blink runs on the beat. Nothing flashes faster than 3 Hz. */
+  --tps-beat: 500ms;
+  --tps-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  color: var(--tps-on-desk);
+  font-family: var(--tps-font-paper);
+}
+
+/* Phosphor halation. Mono is flat, so its block below turns this off again. */
+.tps[data-glow="on"] {
+  --tps-glow: 0 0 6px rgb(255 157 0 / 0.65), 0 0 18px rgb(255 120 0 / 0.25);
+  --tps-alert-glow: 0 0 8px rgb(255 48 0 / 0.8);
+  --tps-timeline-glow: drop-shadow(0 0 3px rgb(255 157 0 / 0.55));
+}
+
+.tps[data-theme="mono"] {
+  --tps-screen: #0c0c0c;
+  --tps-screen-2: #1c1c1c;
+  --tps-phosphor: #e4e4e4;
+  --tps-phosphor-hi: #ffffff;
+  --tps-phosphor-dim: rgb(228 228 228 / 0.7);
+  --tps-phosphor-faint: rgb(228 228 228 / 0.14);
+  --tps-alert: #ffffff;
+  --tps-bezel: #b8b8b8;
+  --tps-bezel-light: #d4d4d4;
+  --tps-bezel-dark: #7c7c7c;
+  --tps-bezel-ink: #3a3a3a;
+  --tps-desk: #222222;
+  --tps-desk-2: #2e2e2e;
+  --tps-wall: #a8a8a8;
+  --tps-on-desk: #e2e2e2;
+  --tps-on-desk-muted: #a8a8a8;
+  --tps-manila: #d6d6d6;
+  --tps-paper: #ececec;
+  --tps-paper-rule: rgb(20 20 20 / 0.28);
+  --tps-ink: #161616;
+  --tps-ink-muted: rgb(22 22 22 / 0.78);
+  --tps-stamp-red: #161616;
+  --tps-stamp-green: #161616;
+  --tps-stamp-black: #161616;
+  --tps-glow: none;
+  --tps-alert-glow: none;
+  --tps-timeline-glow: none;
+}
+
+.tps[data-crt="off"] {
+  --tps-scanlines: none;
+}
+
+.tps :focus-visible {
+  outline: 2px solid var(--tps-focus);
+  outline-offset: 2px;
+}
+
+/* Plain links. Only links without a class, so components keep their own
+   look. Links stay underlined, so Mono does not rely on colour. */
+:where(.tps) a:not([class]) {
+  color: var(--tps-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:where(.tps) a:not([class]):visited {
+  color: var(--tps-link-visited);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(.tps) a:not([class]):hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* --------------------------------------------------------------- terminal */
+
+/* A monitor: beige bezel around a curved black screen. */
+.tps-crt {
+  background: linear-gradient(160deg, var(--tps-bezel-light), var(--tps-bezel) 40%, var(--tps-bezel-dark));
+  border-radius: 28px;
+  padding: 22px 22px 14px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 -3px 0 rgb(0 0 0 / 0.2),
+    0 18px 40px rgb(0 0 0 / 0.45);
+}
+
+.tps-crt__screen {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, var(--tps-screen-2), var(--tps-screen) 75%);
+  border-radius: 22px / 26px;
+  padding: 24px 28px;
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: var(--tps-glow);
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 0.6), inset 0 0 48px rgb(0 0 0 / 0.85);
+}
+
+.tps-crt__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tps-scanlines);
+  border-radius: inherit;
+}
+
+.tps-crt__plate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0 8px;
+  color: var(--tps-bezel-ink);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+.tps-crt__lamp {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--tps-phosphor);
+  box-shadow: var(--tps-glow), inset 0 -2px 0 rgb(0 0 0 / 0.25);
+}
+
+/* A flat screen panel, for readouts that don't need a whole monitor. */
+.tps-screen {
+  position: relative;
+  overflow: hidden;
+  background: var(--tps-screen);
+  border: 2px solid var(--tps-bezel-dark);
+  border-radius: 6px;
+  padding: 20px 24px;
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: var(--tps-glow);
+}
+
+.tps-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tps-scanlines);
+}
+
+/* Lines of terminal output. */
+.tps-readout {
+  margin: 0;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: var(--tps-phosphor);
+}
+
+.tps-readout__dim {
+  color: var(--tps-phosphor-dim);
+}
+
+.tps-readout__hi {
+  color: var(--tps-phosphor-hi);
+}
+
+.tps-cursor {
+  display: inline-block;
+  inline-size: 0.6em;
+  block-size: 1em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: tps-blink calc(var(--tps-beat) * 2) steps(1, end) infinite;
+}
+
+/* Timeline stability: a segmented bar. Set --value from 0 to 1. */
+.tps-meter {
+  --value: 0.5;
+  display: grid;
+  gap: 6px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-phosphor);
+}
+
+.tps-meter__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tps-meter__track {
+  block-size: 16px;
+  border: 1px solid var(--tps-phosphor-dim);
+  padding: 2px;
+}
+
+.tps-meter__fill {
+  block-size: 100%;
+  inline-size: calc(var(--value) * 100%);
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 12px);
+  box-shadow: var(--tps-glow);
+  transition: inline-size 400ms var(--tps-ease-out);
+}
+
+.tps-meter[data-state="critical"] {
+  color: var(--tps-alert);
+}
+
+.tps-meter[data-state="critical"] .tps-meter__fill {
+  box-shadow: var(--tps-alert-glow);
+}
+
+/* Status markers carry a shape as well as a colour, so Mono stays readable. */
+.tps-status {
+  white-space: nowrap;
+}
+
+.tps-status::before {
+  display: inline-block;
+  inline-size: 1.25em;
+}
+
+.tps-status[data-state="ok"]::before {
+  content: "■";
+}
+
+.tps-status[data-state="watch"]::before {
+  content: "▲";
+  color: var(--tps-phosphor-hi);
+}
+
+.tps-status[data-state="critical"] {
+  color: var(--tps-alert);
+  text-shadow: var(--tps-alert-glow);
+}
+
+.tps-status[data-state="critical"]::before {
+  content: "✖";
+}
+
+/* A terminal table. */
+.tps-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-phosphor);
+  text-align: left;
+}
+
+.tps-table caption {
+  text-align: left;
+  padding-block-end: 8px;
+  color: var(--tps-phosphor-hi);
+}
+
+.tps-table th {
+  font-weight: 400;
+  color: var(--tps-phosphor-dim);
+  border-block-end: 2px solid var(--tps-phosphor-dim);
+  padding: 4px 16px 4px 0;
+}
+
+.tps-table td {
+  border-block-end: 1px dotted var(--tps-phosphor-faint);
+  padding: 6px 16px 6px 0;
+}
+
+.tps-table td.tps-num,
+.tps-table th.tps-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A branching-event alarm. Hazard stripes mark it in every theme. */
+.tps-alarm {
+  --stripe: var(--tps-alert);
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--stripe) 0 10px,
+      var(--tps-screen) 10px 20px
+    )
+    8;
+  background: var(--tps-screen);
+  color: var(--tps-alert);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  padding: 16px 20px;
+  text-shadow: var(--tps-alert-glow);
+}
+
+.tps-alarm__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: tps-blink calc(var(--tps-beat) * 2) steps(1, end) infinite;
+}
+
+.tps-alarm__body {
+  margin: 8px 0 0;
+  color: var(--tps-phosphor);
+  text-shadow: var(--tps-glow);
+}
+
+/* Timeline chart. js/tps-timeline.js draws <tps-timeline> from data; without
+   the script, any fallback child shows. The classes below style a hand-made
+   inline SVG. */
+tps-timeline {
+  display: block;
+}
+
+.tps-timeline {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--tps-phosphor);
+  overflow: visible;
+}
+
+.tps-timeline__sacred {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: var(--tps-timeline-glow);
+}
+
+.tps-timeline__branch {
+  fill: none;
+  stroke: var(--tps-phosphor-dim);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.tps-timeline__pruned {
+  fill: none;
+  stroke: var(--tps-phosphor-faint);
+  stroke-width: 2;
+}
+
+.tps-timeline__nexus {
+  fill: var(--tps-alert);
+  stroke: var(--tps-screen);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tps-pulse calc(var(--tps-beat) * 4) ease-in-out infinite;
+}
+
+.tps-timeline__label {
+  fill: var(--tps-phosphor-dim);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------------ paper */
+
+.tps-paper {
+  background: var(--tps-paper);
+  color: var(--tps-ink);
+  font-family: var(--tps-font-paper);
+  font-size: 17px;
+  line-height: 1.6;
+  padding: 28px 32px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.15), 0 10px 24px rgb(0 0 0 / 0.35);
+}
+
+/* A manila case file with a tab. */
+.tps-file {
+  position: relative;
+  margin-block-start: 28px;
+  background: var(--tps-manila);
+  color: var(--tps-ink);
+  font-family: var(--tps-font-paper);
+  padding: 24px 28px 28px;
+  border-radius: 0 6px 6px 6px;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.08), 0 12px 28px rgb(0 0 0 / 0.4);
+}
+
+.tps-file__tab {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  min-inline-size: 40%;
+  padding: 4px 28px 2px 16px;
+  background: var(--tps-manila);
+  border-radius: 6px 6px 0 0;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.tps-file__fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 0;
+}
+
+.tps-file__fields dt {
+  font-style: italic;
+  color: var(--tps-ink-muted);
+}
+
+.tps-file__fields dd {
+  margin: 0;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.7;
+  border-block-end: 1px solid var(--tps-paper-rule);
+}
+
+/* A rubber stamp. Choose the ink with data-ink="red" | "green" | "black". */
+.tps-stamp {
+  --ink: var(--tps-stamp-red);
+  display: inline-block;
+  padding: 6px 14px 4px;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  color: var(--ink);
+  font-family: var(--tps-font-terminal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(var(--tilt, -7deg));
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  /* Uneven ink: a noise mask knocks out small patches of the impression. */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 160px 160px;
+}
+
+.tps-stamp[data-ink="green"] {
+  --ink: var(--tps-stamp-green);
+}
+
+.tps-stamp[data-ink="black"] {
+  --ink: var(--tps-stamp-black);
+}
+
+.tps-stamp--land {
+  animation: tps-stamp-land 420ms var(--tps-ease-out) both;
+}
+
+/* A paper form with typed-in answers. */
+.tps-form {
+  display: grid;
+  gap: 18px;
+}
+
+.tps-form__title {
+  margin: 0;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tps-field {
+  display: grid;
+  gap: 2px;
+}
+
+.tps-field__label {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--tps-ink-muted);
+}
+
+.tps-field__input {
+  inline-size: 100%;
+  border: 0;
+  border-block-end: 1px solid var(--tps-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tps-ink);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 2px 0;
+}
+
+.tps-field__input:focus-visible {
+  outline: none;
+  background: rgb(255 255 255 / 0.45);
+  box-shadow: 0 2px 0 var(--tps-ink);
+}
+
+.tps-paper .tps-field__input:focus-visible,
+.tps-file .tps-field__input:focus-visible {
+  outline: none;
+}
+
+.tps-checkline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.tps-checkline input {
+  appearance: none;
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  border: 2px solid var(--tps-ink);
+  background: transparent;
+  display: grid;
+  place-content: center;
+  translate: 0 2px;
+}
+
+.tps-checkline input:checked::before {
+  content: "✕";
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--tps-ink);
+}
+
+.tps-checkline input:focus-visible {
+  outline: 2px solid var(--tps-ink);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------- documents */
+
+/* Surface contexts for links, prose and page parts. */
+.tps .tps-screen,
+.tps .tps-crt__screen,
+.tps .tps-dialog,
+.tps .tps-alarm {
+  --tps-surface: var(--tps-screen);
+  --tps-link: var(--tps-phosphor-hi);
+  --tps-link-visited: var(--tps-phosphor-dim);
+  --tps-prose-rule: var(--tps-phosphor-dim);
+  --tps-prose-muted: var(--tps-phosphor-dim);
+  --tps-prose-chip: var(--tps-phosphor-faint);
+}
+
+.tps .tps-paper,
+.tps .tps-file,
+.tps .tps-toast {
+  --tps-surface: var(--tps-paper);
+  --tps-link: var(--tps-stamp-red);
+  --tps-link-visited: var(--tps-stamp-green);
+  --tps-prose-rule: color-mix(in srgb, var(--tps-ink) 45%, transparent);
+  --tps-prose-muted: var(--tps-ink-muted);
+  --tps-prose-chip: color-mix(in srgb, var(--tps-ink) 9%, transparent);
+}
+
+.tps .tps-file {
+  --tps-surface: var(--tps-manila);
+}
+
+/* Long-form text: articles, posts, documentation. Put .tps-prose on the
+   element that holds the content; a dark screen is the default surface.
+   Body text is IBM Plex Serif in rem, so it follows the reader's font size;
+   Topaz appears only at its crisp sizes. Prose never glows, even with
+   data-glow="on", because glow blurs long passages. */
+.tps-prose {
+  max-inline-size: 70ch;
+  font-family: var(--tps-font-paper);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  text-shadow: none;
+}
+
+.tps-prose > * {
+  margin-block: 0;
+}
+
+.tps-prose > * + * {
+  margin-block-start: 1em;
+}
+
+.tps-prose :where(h1) {
+  font-family: var(--tps-font-terminal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.tps-prose :where(h2, h3, h4) {
+  font-family: var(--tps-font-paper);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tps-prose :where(h2) {
+  font-size: 1.5em;
+}
+
+.tps-prose :where(h3) {
+  font-size: 1.25em;
+}
+
+.tps-prose :where(h4) {
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.tps-prose > :where(h2, h3, h4) {
+  margin-block-start: 1.6em;
+}
+
+.tps-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.tps-prose :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.tps-prose :where(ul) {
+  list-style: square;
+}
+
+.tps-prose :where(li + li) {
+  margin-block-start: 0.3em;
+}
+
+.tps-prose :where(blockquote) {
+  margin-inline: 0;
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid var(--tps-prose-rule);
+  font-style: italic;
+}
+
+/* A rule is a perforation: tear here. */
+.tps-prose :where(hr) {
+  border: 0;
+  border-block-start: 2px dashed var(--tps-prose-rule);
+  margin-block: 2em;
+}
+
+.tps-prose :where(code, kbd, samp) {
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+.tps-prose :where(:not(pre) > code) {
+  padding: 0 0.3em;
+  border-radius: 3px;
+  background: var(--tps-prose-chip);
+}
+
+.tps-prose :where(kbd) {
+  padding: 0 0.35em;
+  border: 1px solid var(--tps-prose-rule);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 var(--tps-prose-rule);
+}
+
+/* Code blocks are small screens, on any surface. Give a long block
+   tabindex="0" so keyboard users can scroll it. */
+.tps-prose :where(pre) {
+  overflow-x: auto;
+  padding: 16px 20px;
+  border: 2px solid var(--tps-bezel-dark);
+  border-radius: 6px;
+  background: var(--tps-screen);
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  tab-size: 4;
+}
+
+/* Syntax colours use the Pygments class names, which Pelican, Jekyll
+   (Rouge) and Sphinx emit. Keywords are bold and comments italic, so Mono
+   keeps the distinctions. */
+.tps-prose :where(.highlight) :where(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+  color: var(--tps-phosphor-hi);
+  font-weight: 700;
+}
+
+.tps-prose :where(.highlight) :where(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl, .m, .mb, .mf, .mh, .mi, .mo, .il) {
+  color: var(--tps-on-desk);
+}
+
+.tps-prose :where(.highlight) :where(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
+  color: var(--tps-phosphor-dim);
+  font-style: italic;
+}
+
+.tps-prose :where(.highlight) :where(.nc, .nf, .fm, .nd) {
+  color: var(--tps-phosphor-hi);
+}
+
+.tps-prose :where(.highlight) :where(.gd, .err) {
+  color: var(--tps-alert);
+  text-decoration: underline wavy;
+}
+
+.tps-prose :where(.highlight) :where(.gi) {
+  color: var(--tps-phosphor-hi);
+}
+
+.tps-prose :where(.highlight) :where(.gh, .gu) {
+  font-weight: 700;
+}
+
+.tps-prose :where(.highlight) :where(.hll) {
+  background: var(--tps-phosphor-faint);
+}
+
+.tps-prose :where(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tps-prose :where(th) {
+  text-align: start;
+  font-weight: 600;
+  border-block-end: 2px solid var(--tps-prose-rule);
+  padding: 4px 16px 4px 0;
+}
+
+.tps-prose :where(td) {
+  border-block-end: 1px dotted var(--tps-prose-rule);
+  padding: 6px 16px 6px 0;
+  vertical-align: top;
+}
+
+.tps-prose :where(img, video, svg) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.tps-prose :where(figure) {
+  margin-inline: 0;
+}
+
+.tps-prose :where(figcaption) {
+  margin-block-start: 0.5em;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-prose-muted);
+}
+
+.tps-prose :where(dt) {
+  font-weight: 600;
+}
+
+.tps-prose :where(dd) {
+  margin-inline-start: 1.5em;
+}
+
+/* Site header: a title and a row of navigation links. Mark the current page
+   with aria-current="page". */
+.tps-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-block: 12px;
+  margin-block-end: 24px;
+  border-block-end: 2px solid var(--tps-prose-rule);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+.tps-masthead__title {
+  color: inherit;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.tps-masthead__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tps-masthead__nav a {
+  color: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.tps-masthead__nav a[aria-current="page"] {
+  color: var(--tps-link);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* An article's date, author and category line. */
+.tps-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-prose-muted);
+}
+
+/* A tag or category chip, a small unrotated stamp. Works as a link. */
+.tps-tag {
+  display: inline-block;
+  padding: 1px 8px 0;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  color: var(--tps-link);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Page numbers. Mark the current page with aria-current="page"; it fills
+   in, so the cue is a shape as well as a colour. */
+.tps-pager {
+  display: flex;
+  margin-block-start: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+.tps-pager a,
+.tps-pager span {
+  min-inline-size: 2.5em;
+  padding: 4px 10px 2px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  color: var(--tps-link);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tps-pager span {
+  border-style: dashed;
+  color: var(--tps-prose-muted);
+}
+
+.tps-pager [aria-current="page"] {
+  background: var(--tps-link);
+  border-color: var(--tps-link);
+  color: var(--tps-surface);
+  text-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tps-tag:hover,
+  .tps-pager a:not([aria-current]):hover {
+    background: var(--tps-prose-chip);
+  }
+}
+
+/* Site footer. */
+.tps-colophon {
+  margin-block-start: 48px;
+  padding-block-start: 16px;
+  border-block-start: 2px dashed var(--tps-prose-rule);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-prose-muted);
+}
+
+/* --------------------------------------------------------------- controls */
+
+/* Buttons are chunky keys that travel when pressed. */
+.tps-button {
+  --key: var(--tps-phosphor);
+  --key-ink: var(--tps-screen);
+  --key-edge: color-mix(in srgb, var(--key) 55%, black);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--key);
+  color: var(--key-ink);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--key-edge), 0 6px 12px rgb(0 0 0 / 0.35);
+  transition: transform 90ms var(--tps-ease-out), box-shadow 90ms var(--tps-ease-out);
+}
+
+.tps-button:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 1px 0 var(--key-edge), 0 2px 4px rgb(0 0 0 / 0.35);
+}
+
+.tps-button--bezel {
+  --key: var(--tps-bezel-light);
+  --key-ink: var(--tps-ink);
+}
+
+.tps-button--alert {
+  --key: var(--tps-alert);
+  --key-ink: var(--tps-screen);
+}
+
+.tps[data-theme="mono"] .tps-button--alert {
+  --key-ink: var(--tps-screen);
+  outline: 2px dashed var(--tps-screen);
+  outline-offset: -6px;
+}
+
+.tps-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+/* Terminal input. */
+.tps-input {
+  inline-size: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--tps-phosphor-dim);
+  border-radius: 0;
+  background: var(--tps-screen);
+  color: var(--tps-phosphor);
+  caret-color: var(--tps-phosphor-hi);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  text-shadow: var(--tps-glow);
+}
+
+.tps-input::placeholder {
+  color: var(--tps-phosphor-dim);
+  opacity: 1;
+}
+
+.tps-input[aria-invalid="true"] {
+  border-color: var(--tps-alert);
+  border-style: dashed;
+}
+
+.tps-label {
+  display: block;
+  margin-block-end: 6px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-phosphor-dim);
+}
+
+.tps-hint {
+  margin: 6px 0 0;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-phosphor-dim);
+}
+
+.tps-hint[data-state="critical"] {
+  color: var(--tps-alert);
+}
+
+.tps-hint[data-state="critical"]::before {
+  content: "✖ ";
+}
+
+/* A select that matches the input. */
+.tps-select {
+  inline-size: 100%;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid var(--tps-phosphor-dim);
+  border-radius: 0;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--tps-phosphor) 50%) right 18px center / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--tps-phosphor) 50%) right 12px center / 6px 6px no-repeat,
+    var(--tps-screen);
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+/* A toggle that reads ON or OFF, like a panel switch. */
+.tps-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tps-switch input {
+  appearance: none;
+  position: relative;
+  inline-size: 64px;
+  block-size: 28px;
+  margin: 0;
+  border: 2px solid var(--tps-bezel-dark);
+  border-radius: 4px;
+  background: var(--tps-screen);
+  cursor: pointer;
+}
+
+.tps-switch input::before {
+  content: "OFF";
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  inline-size: 32px;
+  display: grid;
+  place-content: center;
+  background: var(--tps-bezel);
+  color: var(--tps-ink);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  transition: translate 120ms var(--tps-ease-out);
+}
+
+.tps-switch input:checked::before {
+  content: "ON";
+  translate: 24px 0;
+  background: var(--tps-phosphor);
+  color: var(--tps-screen);
+  box-shadow: var(--tps-glow);
+}
+
+/* Dialog: a terminal window over a dimmed office. Use the native <dialog>. */
+.tps-dialog {
+  max-inline-size: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 2px solid var(--tps-phosphor);
+  background: var(--tps-screen);
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+  text-shadow: var(--tps-glow);
+  box-shadow: var(--tps-glow), 0 24px 60px rgb(0 0 0 / 0.6);
+}
+
+.tps-dialog::backdrop {
+  background: rgb(10 5 0 / 0.72);
+}
+
+.tps-dialog__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 12px;
+  background: var(--tps-phosphor);
+  color: var(--tps-screen);
+  text-shadow: none;
+}
+
+.tps-dialog__body {
+  padding: 20px;
+}
+
+.tps-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 20px 20px;
+}
+
+.tps-dialog[open] {
+  animation: tps-power-on 220ms var(--tps-ease-out);
+}
+
+/* Toast: a memo slip that drops in, as if delivered by pneumatic tube. */
+.tps-toast-rack {
+  position: fixed;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  z-index: 50;
+  display: grid;
+  gap: 12px;
+  inline-size: min(340px, calc(100vw - 32px));
+}
+
+.tps-toast {
+  position: relative;
+  padding: 18px 20px 14px;
+  background: var(--tps-paper);
+  color: var(--tps-ink);
+  font-family: var(--tps-font-paper);
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.45);
+  /* Perforated top edge, torn from a memo pad. */
+  mask-image: radial-gradient(circle 4px at 8px 0, transparent 98%, #000) 0 0 / 16px 100%;
+  animation: tps-toast-drop 360ms var(--tps-ease-out) both;
+}
+
+.tps-toast__from {
+  display: block;
+  margin-block-end: 4px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+.tps-toast[data-leaving] {
+  animation: tps-toast-leave 200ms ease-in both;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+@keyframes tps-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes tps-pulse {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes tps-stamp-land {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--tilt, -7deg)) scale(1.8);
+  }
+  60% {
+    opacity: 0.95;
+    transform: rotate(var(--tilt, -7deg)) scale(0.96);
+  }
+  100% {
+    opacity: 0.88;
+    transform: rotate(var(--tilt, -7deg)) scale(1);
+  }
+}
+
+@keyframes tps-power-on {
+  from {
+    opacity: 0;
+    transform: scaleY(0.04);
+  }
+}
+
+@keyframes tps-toast-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes tps-toast-leave {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tps-cursor,
+  .tps-alarm__title,
+  .tps-timeline__nexus {
+    animation: none;
+  }
+
+  .tps-stamp--land,
+  .tps-dialog[open],
+  .tps-toast,
+  .tps-toast[data-leaving] {
+    animation-duration: 1ms;
+  }
+
+  .tps-button,
+  .tps-button:active {
+    transform: none;
+    transition: none;
+  }
+
+  .tps-meter__fill,
+  .tps-switch input::before {
+    transition: none;
+  }
+}
+
+/* ----------------------------------------------------------------- print */
+
+/* Browsers drop background colours when printing, so amber on a dark screen
+   would print as faint amber on white. Print every theme as black ink on
+   white paper, without glow, scanlines, navigation or page numbers. */
+@media print {
+  .tps,
+  .tps[data-theme],
+  .tps[data-glow] {
+    --tps-screen: #fff;
+    --tps-screen-2: #fff;
+    --tps-phosphor: #000;
+    --tps-phosphor-hi: #000;
+    --tps-phosphor-dim: #444;
+    --tps-phosphor-faint: #ccc;
+    --tps-alert: #000;
+    --tps-desk: #fff;
+    --tps-desk-2: #fff;
+    --tps-on-desk: #000;
+    --tps-on-desk-muted: #444;
+    --tps-paper: #fff;
+    --tps-manila: #fff;
+    --tps-ink: #000;
+    --tps-ink-muted: #444;
+    --tps-glow: none;
+    --tps-alert-glow: none;
+    --tps-timeline-glow: none;
+    --tps-scanlines: none;
+    background: #fff;
+    color: #000;
+  }
+
+  .tps :is(.tps-screen, .tps-crt__screen, .tps-paper, .tps-file, .tps-dialog) {
+    box-shadow: none;
+  }
+
+  .tps :is(.tps-masthead__nav, .tps-pager, .tps-toast-rack) {
+    display: none;
+  }
+
+  .tps *,
+  .tps *::before,
+  .tps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Paper cannot be clicked, so print where each outside link goes. */
+  .tps-prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .tps-prose :where(pre) {
+    white-space: pre-wrap;
+    border-color: #000;
+  }
+
+  .tps-prose :where(pre, figure, blockquote, tr, img) {
+    break-inside: avoid;
+  }
+
+  .tps-prose :where(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+}
+/* TVA CONTROL CENTER LAYOUT */
+@media (min-width: 0px) {
+  .tva-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .tva-dashboard > section {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .tva-dashboard > section:first-child {
+    grid-column: 1 / -1;
+  }
+  .tva-dashboard > section[aria-labelledby="screen-title"] {
+  grid-column: 1 / -1;
+  }
+
+  .branch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .branch-grid > section,
+  .branch-grid > article {
+    min-width: 0;
+    margin-top: 0;
+  }
+}

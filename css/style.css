@@ -1,0 +1,42 @@
+
+@font-face {
+    font-family: "Topaz";
+    src: url("../fonts/topaz-unicode-ks13-regular.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Topaz";
+    src: url("../fonts/topaz-unicode-ks13-bold.woff2") format("woff2");
+    font-weight: 700;
+}
+
+:root {
+    --tps-beat: 500ms;
+}
+
+body {
+    font-family: "Topaz", monospace;
+}
+
+/* Knipperende cursor */
+.tps-cursor {
+    animation: blink var(--tps-beat) steps(2, start) infinite;
+}
+
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* Minder beweging voor toegankelijkheid */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

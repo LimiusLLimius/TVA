@@ -1,0 +1,883 @@
+/* Layout for the demo page only. The kit itself is css/tps.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--tps-desk, #2b1a0e);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--tps-desk);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--tps-font-terminal);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.demo-skip {
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-start: -64px;
+  padding: 8px 12px;
+  background: var(--tps-phosphor);
+  color: var(--tps-screen);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  z-index: 100;
+}
+
+.demo-skip:focus {
+  inset-block-start: 16px;
+}
+
+/* ------------------------------------------------------------ top bar */
+
+.demo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  max-inline-size: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  color: var(--tps-on-desk);
+  /* A dark strip, like the ceiling band above the office wall. */
+  border-image: linear-gradient(var(--tps-desk) 0 0) fill 0 / 0 100vw;
+}
+
+.demo-wordmark {
+  color: var(--tps-phosphor);
+  font-family: var(--tps-font-terminal);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-shadow: var(--tps-glow);
+}
+
+.demo-wordmark span {
+  font-weight: 400;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+}
+
+.demo-seg {
+  display: inline-flex;
+  border: 2px solid var(--tps-on-desk-muted);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.demo-seg button {
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--tps-on-desk);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-seg button[aria-pressed="true"] {
+  background: var(--tps-phosphor);
+  color: var(--tps-screen);
+}
+
+.demo-source {
+  color: var(--tps-on-desk);
+  text-underline-offset: 4px;
+}
+
+/* --------------------------------------------------------------- hero */
+
+.demo-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+  max-inline-size: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  /* The orange wall runs behind the hero and stops where the desk begins. */
+  border-image: linear-gradient(
+      to bottom,
+      var(--tps-wall) 0 calc(100% - 200px),
+      var(--tps-desk-2) calc(100% - 200px),
+      var(--tps-desk)
+    )
+    fill 0 / 0 100vw;
+}
+
+.demo-hero__copy {
+  color: var(--tps-desk);
+  padding-block-start: 16px;
+}
+
+.demo-hero__copy h1 {
+  font-size: 48px;
+  font-weight: 700;
+  max-inline-size: 12ch;
+}
+
+.demo-hero__copy p {
+  max-inline-size: 38ch;
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 24px 0 0;
+}
+
+/* The introduction is a typed notice pinned to the wall, so it reads on
+   paper instead of on mid-tone orange. */
+.demo-hero__copy .demo-notice {
+  background: var(--tps-paper);
+  color: var(--tps-ink);
+  padding: 20px 24px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.15), 0 8px 18px rgb(0 0 0 / 0.3);
+  rotate: -0.6deg;
+}
+
+.demo-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.demo-hero__desk {
+  position: relative;
+  padding-block-end: 200px;
+}
+
+.demo-hero__screen {
+  min-block-size: 336px;
+}
+
+.demo-hero__file {
+  position: absolute;
+  inset-inline-end: -12px;
+  inset-block-end: 0;
+  inline-size: min(380px, 70%);
+  rotate: 2deg;
+}
+
+.demo-hero__file {
+  padding-block-end: 84px;
+}
+
+.demo-hero__stamp {
+  position: absolute;
+  inset-inline-end: 28px;
+  inset-block-end: 22px;
+}
+
+.demo-hero__stamp[data-pending] {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------ sections */
+
+.demo-section {
+  max-inline-size: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
+}
+
+.demo-section > h2 {
+  font-size: 48px;
+  color: var(--tps-phosphor);
+  text-shadow: var(--tps-glow);
+}
+
+.demo-lede,
+.demo-prose p {
+  max-inline-size: 64ch;
+  color: var(--tps-on-desk);
+  margin: 16px 0 0;
+}
+
+.demo-prose code,
+.demo-spec > p code,
+.demo-attrs code {
+  color: var(--tps-phosphor-hi);
+}
+
+.demo-attrs {
+  margin: 32px 0 8px;
+  border-collapse: collapse;
+  max-inline-size: 900px;
+  inline-size: 100%;
+  text-align: left;
+}
+
+.demo-attrs caption {
+  text-align: left;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-on-desk-muted);
+  padding-block-end: 8px;
+}
+
+.demo-attrs th {
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--tps-on-desk-muted);
+  border-block-end: 2px solid var(--tps-on-desk-muted);
+  padding: 4px 24px 4px 0;
+}
+
+.demo-attrs td:first-child {
+  white-space: nowrap;
+}
+
+.demo-attrs td {
+  vertical-align: top;
+  border-block-end: 1px solid rgb(255 255 255 / 0.1);
+  padding: 10px 24px 10px 0;
+}
+
+/* One component specimen: description on the left, the thing on the right. */
+.demo-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-areas:
+    "title stage"
+    "desc  stage"
+    "code  code";
+  grid-template-rows: auto 1fr auto;
+  column-gap: 48px;
+  align-content: start;
+  padding-block: 40px;
+  border-block-end: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.demo-spec > h3 {
+  grid-area: title;
+  font-size: 32px;
+  color: var(--tps-on-desk);
+}
+
+.demo-spec > p {
+  grid-area: desc;
+  margin: 12px 0 0;
+  color: var(--tps-on-desk-muted);
+  max-inline-size: 40ch;
+}
+
+.demo-spec__stage {
+  grid-area: stage;
+  min-inline-size: 0;
+}
+
+.demo-spec__stage--desk {
+  padding-block-start: 8px;
+}
+
+.demo-spec details {
+  grid-area: code;
+  margin-block-start: 20px;
+}
+
+.demo-spec summary {
+  inline-size: max-content;
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  color: var(--tps-on-desk-muted);
+  cursor: pointer;
+}
+
+.demo-spec details pre {
+  margin: 12px 0 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  background: rgb(0 0 0 / 0.35);
+  border-inline-start: 2px solid var(--tps-phosphor-dim);
+  color: var(--tps-on-desk);
+  font-family: var(--tps-font-terminal);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.demo-stack {
+  display: grid;
+  gap: 24px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+}
+
+.demo-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px 24px;
+}
+
+.demo-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 40px;
+  padding: 40px 32px;
+}
+
+/* -------------------------------------------------------------- footer */
+
+.demo-foot {
+  max-inline-size: 1200px;
+  margin: 48px auto 0;
+  padding: 32px 24px 64px;
+  color: var(--tps-on-desk-muted);
+  font-size: 16px;
+}
+
+.demo-foot p {
+  max-inline-size: 72ch;
+  margin: 0 0 8px;
+}
+
+/* -------------------------------------------------------------- narrow */
+
+@media (max-width: 900px) {
+  .demo-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .demo-hero__copy h1 {
+    font-size: 32px;
+  }
+
+  .demo-hero__desk {
+    padding-block-end: 0;
+  }
+
+  .demo-hero {
+    border-image: linear-gradient(
+        to bottom,
+        var(--tps-wall) 0 calc(100% - 120px),
+        var(--tps-desk-2) calc(100% - 120px),
+        var(--tps-desk)
+      )
+      fill 0 / 0 100vw;
+  }
+
+  .demo-hero__file {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    margin: -32px 12px 0;
+    padding-block-end: 100px;
+  }
+
+  .demo-section h2 {
+    font-size: 32px;
+  }
+
+  .demo-spec {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "title"
+      "desc"
+      "stage"
+      "code";
+  }
+
+  .demo-spec__stage {
+    margin-block-start: 24px;
+  }
+}
+
+/* TVA dashboard layout */
+
+.tva-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.tva-dashboard > section[aria-labelledby="start-title"] {
+  grid-column: 1 / -1;
+  width: 1200px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.tva-dashboard > section[aria-labelledby="screen-title"] {
+  grid-column: 1 / -1;
+}
+
+/* Monitoring Systems: four panels */
+.branch-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 5px !important;
+  row-gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.branch-grid > .branch-left,
+.branch-grid > section.demo-section {
+  height: auto;
+  min-height: 100%;
+  align-self: stretch;
+}
+
+.branch-left > section.demo-section {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.branch-left > .branch-alarm {
+  width: 100%;
+  max-width: none;
+  margin: 10px 0 0;
+}
+
+.branch-left .tps-screen {
+  width: 100%;
+  max-width: none;
+}
+
+.branch-grid > .demo-spec {
+  display: block;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.branch-grid > .demo-spec > h3 {
+  margin-bottom: 20px;
+}
+
+.branch-grid .demo-spec__stage {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.branch-left .demo-spec {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.branch-left .demo-spec__stage {
+  margin-top: 0;
+}
+
+/* Layer 4: Event Readout */
+.tva-dashboard > section[aria-labelledby="event-title"] {
+  grid-column: 1 / -1;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+  .tva-dashboard,
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tva-dashboard > section[aria-labelledby="start-title"],
+  .tva-dashboard > section[aria-labelledby="event-title"] {
+    grid-column: auto;
+  }
+}
+/* Make the Sacred Timeline fill its panel */
+.tva-dashboard > section[aria-labelledby="start-title"] .tps-screen {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.tva-dashboard > section[aria-labelledby="start-title"] tps-timeline {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+}
+
+
+
+/* TVA terminal search */
+
+.tva-search-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 0;
+  line-height: 1;
+}
+
+.tva-search-input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--tps-phosphor);
+  caret-color: var(--tps-phosphor-hi);
+  font-family: var(--tps-font-terminal);
+  font-size: 14px;
+  text-shadow: var(--tps-glow);
+}
+
+.tva-search-input::placeholder {
+  color: var(--tps-phosphor-dim);
+  opacity: 1;
+}
+
+.tva-search-submit {
+  border: none;
+  background: transparent;
+  color: var(--tps-phosphor-hi);
+  font-family: var(--tps-font-terminal);
+  font-size: 14px;
+  cursor: pointer;
+  text-shadow: var(--tps-glow);
+}
+
+.tva-search-submit:hover {
+  color: var(--tps-phosphor);
+  text-decoration: underline;
+}
+.tva-search-screen {
+  padding: 2px 16px 8px;
+}
+
+
+/* TVA top row layout */
+
+
+/* TVA top row layout */
+
+
+/* TVA top row layout */
+
+.tva-top-row {
+  display: grid;
+  grid-template-columns: 306px minmax(0, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.tva-top-row > section.demo-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tva-top-row > section > .tps-screen {
+  height: 200px;
+  min-height: 200px;
+  width: 100%;
+  flex: none;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .tva-top-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* Sacred Timeline: exact 1200px wide */
+
+.tva-dashboard > section.demo-section[aria-labelledby="start-title"] {
+  width: 1200px !important;
+  max-width: 1200px !important;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.tva-dashboard > section.demo-section[aria-labelledby="start-title"] .tps-screen {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Fix spacing for the bottom Monitoring Systems row */
+.branch-grid > article.demo-spec {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.branch-left > section,
+.branch-left > .branch-alarm {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.branch-left .tps-screen {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Monitor: same height and full width as the left column */
+.branch-grid > section.demo-section[aria-labelledby="branches-title"] {
+  display: grid;
+  grid-template-rows: 1fr;
+  align-self: stretch;
+  min-height: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.branch-grid > section.demo-section[aria-labelledby="branches-title"] > .tps-screen {
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* TVA memo notification: top right */
+.tps-toast-rack {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  width: min(380px, calc(100vw - 48px));
+  pointer-events: none;
+}
+
+.tps-toast {
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* Stability Meter + Monitor: same width as Sacred Timeline */
+.tva-dashboard > section.demo-section[aria-labelledby="screen-title"] {
+  width: 1200px !important;
+  max-width: 1200px !important;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+
+/* TVA EVENT READOUT
+   Original TPS readout appearance preserved */
+
+/* Same width as Sacred Timeline */
+.tva-dashboard > section.demo-section[aria-labelledby="event-title"] {
+  width: 1200px !important;
+  max-width: 1200px !important;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.tps-event-monitor {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Four equally distributed columns */
+.tps-event-table {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--tps-font-terminal);
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.tps-event-header,
+.tps-event-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+  font: inherit;
+  color: inherit;
+}
+
+.tps-event-header span,
+.tps-event-row span {
+  min-width: 0;
+  padding-right: 5px;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font: inherit;
+}
+
+/* Subtle separation without changing readout colors */
+.tps-event-header {
+  border-bottom: 1px solid currentColor;
+}
+
+.tps-event-row {
+  border-bottom: 1px solid transparent;
+}
+
+/* Keep digital time in the original readout color */
+.tps-event-row span:nth-child(3) {
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .tva-dashboard > section.demo-section[aria-labelledby="event-title"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* TIMELINE + EVENT READOUT */
+.tva-timeline-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 1200px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tva-timeline-group > section,
+.tva-timeline-group > .tps-event-section {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.tva-timeline-group .tps-screen {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.tps-event-readout {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* REMOVE GAP BETWEEN TIMELINE AND EVENT READOUT */
+
+.tva-timeline-group {
+  row-gap: 0 !important;
+  gap: 0 !important;
+}
+
+.tva-timeline-group > section[aria-labelledby="start-title"] {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.tva-timeline-group > .tps-event-section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.tva-timeline-group .demo-prose {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Tijdlijn: onderkant recht */
+.tva-timeline-group > section[aria-labelledby="start-title"] .tps-screen {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Event readout: bovenkant recht */
+.tva-timeline-group > .tps-event-section .tps-screen {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 0;
+}
+
+/* Tijdlijn + event readout: volle 1200px */
+.tva-timeline-group > section[aria-labelledby="start-title"],
+.tva-timeline-group > .tps-event-section {
+  padding-inline: 0;
+}
+
+/* Alles even breed: 1200px */
+.tva-top-row > section.demo-section,
+.tva-timeline-group > section,
+section[aria-labelledby="screen-title"] {
+  padding-inline: 0;
+}
+
+/* Bovenste blokken: niet hoger dan hun inhoud */
+.tva-top-row > section > .tps-screen {
+  height: auto;
+  min-height: 0;
+}
+
+.tva-top-row > section > .tps-screen {
+  flex: 1;
+}

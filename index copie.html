@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Variance Authority</title>
+  <meta name="description" content="Welcome to the Time Variance Authority. Monitoring timelines and preserving the Sacred Timeline.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230a0500%27/%3E%3Crect x=%274%27 y=%2711%27 width=%278%27 height=%272%27 fill=%27%23ff9d00%27/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/topaz/topaz-unicode-ks13-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tps.css">
+  <link rel="stylesheet" href="css/tps-mermaid.css">
+  <link rel="stylesheet" href="demo/demo.css">
+</head>
+<body class="tps" data-theme="terminal" data-glow="on">
+  <a class="demo-skip" href="#main">Skip to content</a>
+
+  <header class="demo-top">
+    <a class="demo-wordmark" href="#">T<span>VA</span></a>
+   <nav class="demo-controls" aria-label="Main navigation">
+  <a class="demo-source" href="index.html">Control Center</a>
+  <a class="demo-source" href="personnel.html">Personnel & Operations</a>
+  <a class="demo-source" href="archives.html">Temporal Archives</a>
+</nav>
+  </header>
+
+  <main id="main">
+    <section class="demo-hero" aria-labelledby="hero-title">
+      <div class="demo-hero__copy">
+        <h1 id="hero-title">TVA CONTROL</h1>
+       <p class="demo-notice" style="font-family: 'Topaz', monospace;">INTERNAL TVA SYSTEM // Authorized personnel only. Monitoring the Sacred Timeline, tracking temporal anomalies and maintaining order across all realities.</p>
+      </div>
+
+      <div class="demo-hero__desk">
+        <div class="tps-crt demo-hero__crt">
+          <div class="tps-crt__screen demo-hero__screen">
+            <pre class="tps-readout" id="boot" aria-live="off"></pre>
+          </div>
+          <div class="tps-crt__plate"><span>Temporal terminal model 7</span><span class="tps-crt__lamp" aria-hidden="true"></span></div>
+        </div>
+
+        <article class="tps-file demo-hero__file" aria-label="Case file 77-0412">
+          <div class="tps-file__tab">Case 77-0412</div>
+          <dl class="tps-file__fields">
+            <dt>Subject</dt><dd>M. Grundy, clerk grade 3</dd>
+            <dt>Incident</dt><dd>Lunch taken at 11:58</dd>
+            <dt>Branch</dt><dd>Minor, unscheduled</dd>
+            <dt>Action</dt><dd>Form 22-C, in triplicate</dd>
+          </dl>
+          <span class="tps-stamp demo-hero__stamp" id="hero-stamp">Variant</span>
+        </article>
+      </div>
+    </section>
+
+<section class="demo-section" aria-labelledby="agent-title">
+  <h2 id="agent-title">AGENT INFORMATION</h2>
+
+  <div class="tps-screen">
+    <pre class="tps-readout"><span class="tps-readout__dim">&gt;</span> QUERY AGENT 0472
+<span class="tps-readout__dim">NAME     </span> TVA PERSONNEL
+<span class="tps-readout__dim">DIVISION </span> AGENT
+<span class="tps-readout__dim">CLEARANCE</span> LEVEL 04
+<span class="tps-readout__dim">ASSIGNMENT</span> SECTOR 4C
+<span class="tps-readout__dim">STATUS   </span> <span class="tps-readout__hi">ON DUTY</span>
+<span class="tps-readout__dim">&gt;</span> <span class="tps-cursor"></span></pre>
+  </div>
+</section>
+<div class="tva-dashboard">
+<section class="demo-section" aria-labelledby="start-title">
+  <h2 id="start-title">TEMPORAL MONITORING</h2>
+
+  <div class="demo-prose">
+  </div>
+
+  <h3>SACRED TIMELINE</h3>
+
+  <div class="tps-screen">
+    <tps-timeline height="260">
+      <script type="application/json">
+      {
+        "label": "Sector 4C",
+        "seed": "4c",
+        "span": [0, 100],
+        "branches": [
+          { "id": "07r", "from": "main", "at": 8, "length": 46, "side": "up", "label": "Branch 07R" },
+          { "id": "07j", "from": "07r", "at": 24, "length": 26, "state": "pruned" },
+          { "id": "07k", "from": "07r", "at": 34, "length": 24 },
+          { "id": "01o", "from": "main", "at": 22, "length": 40, "side": "down", "label": "Branch 01O" },
+          { "id": "01p", "from": "01o", "at": 40, "length": 22 },
+          { "id": "01q", "from": "01p", "at": 50, "length": 16, "state": "pruned" },
+          { "id": "14u", "from": "main", "at": 48, "length": 44, "side": "up", "label": "Branch 14U" },
+          { "id": "14v", "from": "14u", "at": 66, "length": 28 },
+          { "id": "53f", "from": "main", "at": 62, "length": 34, "side": "down", "label": "Branch 53F" },
+          { "id": "53g", "from": "53f", "at": 74, "length": 20, "state": "pruned" }
+        ],
+        "events": [
+          { "on": "07r", "at": 44, "kind": "marker", "label": "Lunch 11:58" },
+          { "on": "01p", "at": 56, "kind": "marker" },
+          { "on": "14v", "at": 86, "kind": "marker" },
+          { "on": "53f", "at": 84, "kind": "nexus", "label": "Branching event" }
+        ]
+      }
+      </script>
+
+<svg class="tps-timeline" viewBox="0 0 640 180" role="img" aria-label="Sacred Timeline with branching events">
+  <path class="tps-timeline__pruned" d="M170 90 C 220 90, 240 30, 310 30 L 350 30"></path>
+  <path class="tps-timeline__branch" d="M330 90 C 380 90, 400 150, 470 150 L 600 150"></path>
+  <path class="tps-timeline__sacred" d="M20 90 L 620 90"></path>
+  <circle class="tps-timeline__nexus" cx="470" cy="150" r="7"></circle>
+</svg>
+
+</tps-timeline>
+  </div>
+</section>
+
+      <section class="demo-section" aria-labelledby="screen-title">
+        <h2 id="screen-title">BRANCH MONITORING</h2>
+      <div class="branch-grid">
+
+<section class="demo-section" aria-labelledby="event-title">
+  <h2 id="event-title">EVENT READOUT</h2>
+          <div class="demo-spec__stage">
+<div class="tps-screen">
+  <pre class="tps-readout"><span class="tps-readout__dim">&gt;</span> QUERY CLERK 0091
+<span class="tps-readout__dim">NAME     </span> R. OKONKWO-HALE
+<span class="tps-readout__dim">DIVISION </span> PRUNING, NIGHT SHIFT
+<span class="tps-readout__dim">OVERTIME </span> <span class="tps-readout__hi">412 YEARS</span>
+<span class="tps-readout__dim">&gt;</span> <span class="tps-cursor"></span></pre>
+</div>
+          </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="stability-title">
+          <h2 id="stability-title">TIMELINE STABILITY</h2>
+          <div class="demo-spec__stage">
+<div class="tps-screen demo-stack">
+  <div class="tps-meter" style="--value: 0.86" role="meter" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="Branch 4A stability">
+    <div class="tps-meter__head"><span>Branch 4A</span><span>86%</span></div>
+    <div class="tps-meter__track"><div class="tps-meter__fill"></div></div>
+  </div>
+  <div class="tps-meter" data-state="critical" style="--value: 0.18" role="meter" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100" aria-label="Branch 9F stability">
+    <div class="tps-meter__head"><span>Branch 9F</span><span>18% critical</span></div>
+    <div class="tps-meter__track"><div class="tps-meter__fill"></div></div>
+  </div>
+</div>
+          </div>
+      </section>
+
+        <section class="demo-section" aria-labelledby="branches-title">
+          <h2 id="branches-title">ACTIVE TIMELINE BRANCHES</h2>
+          <div class="demo-spec__stage">
+<div class="tps-screen">
+  <table class="tps-table">
+    <caption>Sector report, shift 3</caption>
+    <thead>
+      <tr><th>Sector</th><th class="tps-num">Branches</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mesozoic</td><td class="tps-num">2</td><td class="tps-status" data-state="ok">Nominal</td></tr>
+      <tr><td>1850s</td><td class="tps-num">14</td><td class="tps-status" data-state="watch">Watch</td></tr>
+      <tr><td>Tuesday</td><td class="tps-num">203</td><td class="tps-status" data-state="critical">Critical</td></tr>
+    </tbody>
+  </table>
+</div>
+          </div>
+        </section>
+
+
+        <article class="demo-spec">
+          <h3>BRANCHING ALERT</h3>
+          <div class="demo-spec__stage">
+<div class="tps-alarm" role="alert">
+  <p class="tps-alarm__title">CRITICAL TIMELINE DEVIATION</p>
+  <p class="tps-alarm__body">WARNING // Unauthorized branch detected in Sector 4C. TVA intervention required.</p>
+</div>
+          </div>
+        </article>
+       </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="paper-title">
+        <h2 id="paper-title">On paper</h2>
+
+        <article class="demo-spec">
+          <h3>Case file</h3>
+          <div class="demo-spec__stage demo-spec__stage--desk">
+<article class="tps-file">
+  <div class="tps-file__tab">Case 81-3307</div>
+  <dl class="tps-file__fields">
+    <dt>Subject</dt><dd>Unnamed houseplant</dd>
+    <dt>Incident</dt><dd>Bloomed in the wrong century</dd>
+    <dt>Assigned</dt><dd>Hunter unit B-12</dd>
+  </dl>
+</article>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Stamps</h3>
+          <div class="demo-spec__stage demo-spec__stage--paper">
+<div class="tps-paper demo-stamps">
+  <span class="tps-stamp">Pruned</span>
+  <span class="tps-stamp" data-ink="green" style="--tilt: 4deg">Approved</span>
+  <span class="tps-stamp" data-ink="black" style="--tilt: -2deg">Filed</span>
+  <span class="tps-stamp" style="--tilt: 9deg">Variant</span>
+</div>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Form</h3>
+          <div class="demo-spec__stage demo-spec__stage--paper">
+<form class="tps-paper tps-form" onsubmit="return false">
+  <h4 class="tps-form__title">Form 1138-B: Request for temporal leave</h4>
+  <label class="tps-field">
+    <span class="tps-field__label">Name of applicant</span>
+    <input class="tps-field__input" name="name" autocomplete="off">
+  </label>
+  <label class="tps-field">
+    <span class="tps-field__label">Dates requested, in any order</span>
+    <input class="tps-field__input" name="dates" autocomplete="off">
+  </label>
+  <label class="tps-checkline"><input type="checkbox" name="paradox"> I have not met myself while away</label>
+  <label class="tps-checkline"><input type="checkbox" name="copies" checked> Three copies attached</label>
+</form>
+          </div>
+        </article>
+      </section>
+
+      <section class="demo-section" aria-labelledby="docs-title">
+        <h2 id="docs-title">Documents</h2>
+
+        <article class="demo-spec">
+          <h3>Article</h3>
+          <div class="demo-spec__stage">
+<div class="tps-screen">
+  <header class="tps-masthead">
+    <a class="tps-masthead__title" href="#doc-home">Branch Office Bulletin</a>
+    <nav aria-label="Bulletin">
+      <ul class="tps-masthead__nav">
+        <li><a href="#doc-notices" aria-current="page">Notices</a></li>
+        <li><a href="#doc-archive">Archive</a></li>
+        <li><a href="#doc-about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <article class="tps-prose">
+    <h1>Lunch now begins at 12:00</h1>
+    <p class="tps-meta"><time datetime="1977-04-12">12 April 1977</time><span>Office of Lunch Scheduling</span></p>
+    <p><a class="tps-tag" href="#doc-policy">Policy</a> <a class="tps-tag" href="#doc-lunch">Lunch</a></p>
+    <p>From Monday, lunch begins at 12:00 in every timeline. A clerk who eats at 11:58 creates a branch, and branches create <a href="#doc-forms">paperwork</a>. Read the <a href="#doc-faq">questions and answers</a> before you unwrap anything.</p>
+
+    <h2>What changes</h2>
+    <ul>
+      <li>The lunch bell rings once, at 12:00.</li>
+      <li>Early sandwiches go to Records for safekeeping.</li>
+      <li>Snacks count as lunch if they have a filling.</li>
+    </ul>
+    <blockquote>
+      <p>Time is a flat circle, but lunch is a fixed point.</p>
+    </blockquote>
+
+    <h3>Checking the clock</h3>
+    <p>Terminals run <code>may_eat</code> before the cafeteria doors open. Press <kbd>F7</kbd> to ask your terminal.</p>
+    <div class="highlight"><pre tabindex="0"><code><span class="c1"># Lunch is a fixed point.</span>
+<span class="kn">from</span> tps <span class="kn">import</span> clock
+
+<span class="k">def</span> <span class="nf">may_eat</span>(now):
+    <span class="k">return</span> now <span class="o">&gt;=</span> clock.time(<span class="mi">12</span>, <span class="mi">0</span>, label<span class="o">=</span><span class="s2">"lunch"</span>)</code></pre></div>
+
+    <table>
+      <thead>
+        <tr><th>Sector</th><th>Old lunch</th><th>New lunch</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mesozoic</td><td>Whenever</td><td>12:00</td></tr>
+        <tr><td>1850s</td><td>13:00</td><td>12:00</td></tr>
+        <tr><td>Tuesday</td><td>11:58</td><td>12:00</td></tr>
+      </tbody>
+    </table>
+    <hr>
+    <p>Questions go to Lunch Scheduling on Form 22-C, in triplicate.</p>
+  </article>
+
+  <nav class="tps-pager" aria-label="Pages">
+    <a href="#doc-newer" rel="prev">Newer</a>
+    <a href="#doc-page-1" aria-current="page">1</a>
+    <a href="#doc-page-2">2</a>
+    <span aria-hidden="true">…</span>
+    <a href="#doc-page-9">9</a>
+    <a href="#doc-older" rel="next">Older</a>
+  </nav>
+  <footer class="tps-colophon">Filed in triplicate. Copies to Records, Lunch Scheduling and you.</footer>
+</div>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Prose on paper</h3>
+          <div class="demo-spec__stage">
+<div class="tps-paper">
+  <div class="tps-prose">
+    <h2>Notice to all staff</h2>
+    <p>Branch 616 is closed for <a href="#doc-maintenance">scheduled maintenance</a>. Run <code>status 616</code> for the latest report.</p>
+    <ul>
+      <li>Pending cases move to Branch 617.</li>
+      <li>Open files stay where they are.</li>
+    </ul>
+  </div>
+</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="demo-section" aria-labelledby="controls-title">
+        <h2 id="controls-title">Controls</h2>
+
+        <article class="demo-spec">
+          <h3>Buttons</h3>
+          <div class="demo-spec__stage">
+<div class="demo-row">
+  <button class="tps-button" type="button">File report</button>
+  <button class="tps-button tps-button--bezel" type="button">Save draft</button>
+  <button class="tps-button tps-button--alert" type="button">Prune branch</button>
+  <button class="tps-button" type="button" disabled>Awaiting approval</button>
+</div>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Input and select</h3>
+          <div class="demo-spec__stage">
+<div class="tps-screen demo-grid2">
+  <div>
+    <label class="tps-label" for="demo-case">Case number</label>
+    <input class="tps-input" id="demo-case" placeholder="77-0412">
+  </div>
+  <div>
+    <label class="tps-label" for="demo-div">Division</label>
+    <select class="tps-select" id="demo-div">
+      <option>Pruning</option>
+      <option>Records</option>
+      <option>Lunch scheduling</option>
+    </select>
+  </div>
+  <div>
+    <label class="tps-label" for="demo-year">Year of incident</label>
+    <input class="tps-input" id="demo-year" value="-4000000" aria-invalid="true" aria-describedby="demo-year-hint">
+    <p class="tps-hint" id="demo-year-hint" data-state="critical">Enter a year after the Big Bang.</p>
+  </div>
+</div>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Switch</h3>
+          <div class="demo-spec__stage">
+<div class="demo-row">
+  <label class="tps-switch"><input type="checkbox" checked> Auto-prune</label>
+  <label class="tps-switch"><input type="checkbox"> Overtime alerts</label>
+</div>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Dialog</h3>
+          <div class="demo-spec__stage">
+<button class="tps-button tps-button--alert" type="button" data-open-dialog="prune-dialog">Prune branch 9F</button>
+<dialog class="tps-dialog" id="prune-dialog" aria-labelledby="prune-title">
+  <div class="tps-dialog__bar"><span id="prune-title">Confirm pruning</span><span>9F</span></div>
+  <p class="tps-dialog__body">Branch 9F holds 3 clerks, 1 houseplant and a very good sandwich. Pruning cannot be undone.</p>
+  <form class="tps-dialog__actions" method="dialog">
+    <button class="tps-button tps-button--bezel" value="cancel">Keep branch</button>
+    <button class="tps-button tps-button--alert" value="prune">Prune branch</button>
+  </form>
+</dialog>
+          </div>
+        </article>
+
+        <article class="demo-spec">
+          <h3>Memo</h3>
+          <div class="demo-spec__stage">
+<button class="tps-button" type="button" data-send-memo>Send a memo</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+
+  <div class="tps-toast-rack" aria-live="polite"></div>
+
+  <script src="./demo/demo.js" defer></script>
+  <script type="module" src="js/tps-timeline.js"></script>
+  <script src="vendor/mermaid/mermaid.min.js" defer></script>
+  <script type="module">
+    import { tpsMermaid } from "./js/tps-mermaid.js";
+    tpsMermaid(window.mermaid);
+  </script>
+</body>
+</html>
