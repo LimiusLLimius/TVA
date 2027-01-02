@@ -889,3 +889,15 @@ section[aria-labelledby="screen-title"] {
   object-fit: contain;
   display: block;
 }
+
+/* Remove line between Sacred Timeline and Event Readout */
+
+.tva-timeline-group > section[aria-labelledby="start-title"] .tps-screen {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.tva-timeline-group > .tps-event-section .tps-screen {
+  border-top: none !important;
+  box-shadow: none !important;
+}
