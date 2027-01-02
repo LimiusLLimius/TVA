@@ -889,3 +889,69 @@ section[aria-labelledby="screen-title"] {
   object-fit: contain;
   display: block;
 }
+
+/* CONNECT AGENT INFO + DATABASE SEARCH */
+
+.tva-top-row {
+  gap: 0 !important;
+}
+
+/* Agent Info: geen afgeronde rechterhoeken */
+.tva-top-row > .demo-section:first-child .tps-screen {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Database Search: geen afgeronde linkerhoeken */
+.tva-top-row > .tva-search-panel .tps-screen {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Scheidingslijn tussen beide panelen */
+.tva-top-row > .tva-search-panel .tps-screen {
+  border-left: 1px solid var(--tps-border) !important;
+}
+
+/* COMPACT TVA TOP PANELS */
+
+.tva-top-row > section.demo-section {
+  padding: 0 !important;
+}
+
+.tva-top-row > section > .tps-screen {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 15px 16px !important;
+  flex: 1;
+}
+
+/* Agent Info */
+.tva-top-row > section:first-child .tps-readout {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Database Search */
+.tva-search-screen form {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tva-search-screen .tps-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.tva-search-title {
+  margin: 0 !important;
+}
+
+.tva-search-line {
+  margin: 0 !important;
+  padding: 0 !important;
+}
